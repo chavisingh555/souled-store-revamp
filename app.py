@@ -11,7 +11,19 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="expanded"
 )
+import streamlit.components.v1 as components
 
+GA_ID = "G-XXXXXXXXXX"
+ga_script = f"""
+<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){{dataLayer.push(arguments);}}
+  gtag('js', new Date());
+  gtag('config', '{GA_ID}', {{ 'send_page_view': true }});
+</script>
+"""
+components.html(ga_script, height=0)
 # Custom CSS matching TSS UI/UX, Trust Banner, and Aesthetics
 st.markdown("""
 <style>
