@@ -1,3 +1,4 @@
+import streamlit.components.v1 as components
 import streamlit as st
 import pandas as pd
 from datetime import datetime
@@ -295,7 +296,24 @@ def log_event(event_name: str, context: str):
     })
 
 utm_source = st.query_params.get("utm_source", "instagram")
+GA_MEASUREMENT_ID = "G-NNN9RD8C0S"
 
+components.html(
+    f"""
+    <script async src="https://www.googletagmanager.com/gtag/js?id={GA_MEASUREMENT_ID}"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){{dataLayer.push(arguments);}}
+      gtag('js', new Date());
+      gtag('config', '{GA_MEASUREMENT_ID}', {{
+        'page_title': 'The Souled Store Editorial Revamp',
+        'page_location': 'https://souled-store-editorial.streamlit.app/?utm_source={utm_source}&utm_medium=social'
+      }});
+    </script>
+    """,
+    height=0,
+    width=0
+)
 # ==========================================
 # 4. CURATED LOOKBOOK CATALOG
 # ==========================================
